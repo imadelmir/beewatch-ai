@@ -325,23 +325,21 @@ with colonna_chat, st.container(key="bw_card_chat"):
                 )
             )
 
+# Uno sotto l'altro: affiancati, nella colonna stretta, le etichette si troncavano («Ispezio…»).
 with contatori:
-    colonne = st.columns(2)
-    with colonne[0]:
-        metrica(
-            "Ispezioni con note",
-            len(con_note),
-            None,
-            aiuto=f"Le ispezioni di {attivo.nome} che l'assistente può riassumere.",
-        )
+    metrica(
+        "Ispezioni con note",
+        len(con_note),
+        None,
+        aiuto=f"Le ispezioni di {attivo.nome} che l'assistente può riassumere.",
+    )
     if salvati is not None:
-        with colonne[1]:
-            metrica(
-                "Riepiloghi salvati",
-                len(salvati),
-                None,
-                aiuto="I riepiloghi già generati per l'ispezione scelta.",
-            )
+        metrica(
+            "Riepiloghi salvati",
+            len(salvati),
+            None,
+            aiuto="I riepiloghi già generati per l'ispezione scelta.",
+        )
 
 st.caption(
     "Il riepilogo legge solo le note scritte e qualche dato dell'alveare (le ultime ispezioni, i "
