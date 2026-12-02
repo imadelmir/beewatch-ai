@@ -881,9 +881,13 @@ section[data-testid="stSidebar"] {
   color: var(--bw-testo2);
 }
 
-/* le note: il fumetto dell'utente, a destra e giallo */
+/* le note: il fumetto dell'utente, a destra e giallo. Una larghezza e non un margine: il
+   contenitore di Streamlit è già largo il 100 %, e un margine lo farebbe uscire dalla card */
 .st-key-bw_fumetto_utente {
-  margin-left: 18%;
+  width: 82% !important;
+  max-width: 82%;
+  box-sizing: border-box;
+  align-self: flex-end;
   padding: 0.8rem 1rem;
   background: var(--bw-accento-tenue);
   border: 1px solid var(--bw-accento);
@@ -896,7 +900,10 @@ section[data-testid="stSidebar"] {
 
 /* la risposta: il fumetto dell'assistente, a sinistra */
 .st-key-bw_fumetto_ai {
-  margin-right: 8%;
+  width: 92% !important;
+  max-width: 92%;
+  box-sizing: border-box;
+  align-self: flex-start;
   padding: 1rem 1.2rem;
   background: var(--bw-sfondo);
   border: 1px solid var(--bw-bordo);
@@ -905,6 +912,15 @@ section[data-testid="stSidebar"] {
 
 .st-key-bw_fumetto_ai h3 {
   font-size: 1rem;
+}
+
+/* i contatori sotto l'elenco: in una finestra stretta l'etichetta va a capo invece di troncarsi */
+.st-key-bw_card_conversazioni [data-testid="stMetricLabel"],
+.st-key-bw_card_conversazioni [data-testid="stMetricLabel"] div,
+.st-key-bw_card_conversazioni [data-testid="stMetricLabel"] p {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
 }
 
 /* l'elenco delle ispezioni: le «conversazioni», con la scelta in giallo */
