@@ -33,7 +33,7 @@ arriva da `.env`». La issue non ha caselle compilate: la Definition of Done usa
   vale anche fuori dall'interfaccia.
 
 **Lo schema** (`sql/schema_05_preferenze.sql`): una riga per utente, con i predefiniti (30 giorni,
-avvisi sì, assistente esterno sì) quando la riga non c'è. Si salva con un upsert. Cancellando l'utente
+avvisi sì, assistente esterno **no**: spento dal 2026-12-02, M7-T4) quando la riga non c'è. Si salva con un upsert. Cancellando l'utente
 la riga sparisce (`ON DELETE CASCADE`).
 
 ## Decisioni

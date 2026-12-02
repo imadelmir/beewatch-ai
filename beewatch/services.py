@@ -383,7 +383,8 @@ class Preferenze:
 
     giorni_promemoria: int = 30
     avvisi_rischio: bool = True
-    assistente_esterno: bool = True
+    # Spento finché l'utente non lo accende: le note escono dal PC solo per una scelta esplicita.
+    assistente_esterno: bool = False
 
 
 @dataclass(frozen=True)
@@ -1751,8 +1752,8 @@ class Servizi:
 
         if self._llm_in_locale is False and not self.preferenze(utente).assistente_esterno:
             raise ValidationError(
-                "Hai scelto di non inviare le note a servizi esterni (Impostazioni, AI e "
-                "Modelli), e l'assistente configurato è esterno: nessuna nota è stata inviata.",
+                "L'assistente configurato è esterno e l'invio delle note fuori dal PC è spento: "
+                "si accende in Impostazioni, AI e Modelli. Nessuna nota è stata inviata.",
                 campo="assistente_esterno",
             )
         contesto = self._contesto_ispezione(utente, identificativo)
