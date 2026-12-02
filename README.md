@@ -24,16 +24,16 @@ conversazionale che può girare interamente sul tuo computer.
 
 ## In breve
 
-> **Progetto in corso.** Fondamenta, livello dati e accesso ai dati con l'ETL
-> sono chiusi; modello di previsione, assistente AI e interfaccia Streamlit sono
-> ancora da costruire. Quello che segue
-> descrive il progetto completo, e la tabella di marcia dice a che punto e.
+> **Progetto in corso.** L'applicazione è completa: dati ed ETL, modello di previsione,
+> assistente AI e interfaccia Streamlit, anche tutta in Docker. Restano la documentazione
+> finale, le slide e la prova della demo (M8): la [tabella di marcia](#stato-e-roadmap) dice
+> a che punto è.
 
 | | |
 |---|---|
 | **Problema** | Un apicoltore amatoriale annota apiari, ispezioni e raccolti su carta o su un foglio: i dati esistono, ma non dicono niente sulla resa attesa |
-| **Il mio ruolo** | Progetto personale. Finora: configurazione e gestione dei segreti, gerarchia delle eccezioni, logging, CI, schema del database e dati di partenza, accesso ai dati (transazioni, repository) ed ETL del dataset USDA |
-| **Risultato finora** | 4 milestone su 8 completate, 1865 test automatici (1705 rapidi + 160 con MySQL in Docker), CI verde |
+| **Il mio ruolo** | Progetto personale: configurazione e segreti, logging, CI, schema del database ed ETL del dataset USDA, modello di regressione, assistente AI con Ollama/OpenRouter, interfaccia Streamlit, Docker |
+| **Risultato finora** | 6 milestone su 8 completate, 1866 test automatici (1705 rapidi + 161 con MySQL in Docker), copertura del 94%, CI verde |
 | **Stack** | Python · MySQL · Docker · scikit-learn · Streamlit · pandas |
 | **Demo** | `streamlit run app/Home.py`, poi «Entra con l'utente dimostrativo». [Case study](https://portfolio-imad-el-mir.vercel.app/it/projects/beewatch-ai) |
 | **Avvio** | `pip install -e ".[dev]"` e Docker per MySQL — [istruzioni](#avvio-rapido) |
@@ -60,7 +60,7 @@ conversazionale che può girare interamente sul tuo computer.
 | 📋 | **Gestione dell'apiario** — apiari, alveari, ispezioni e raccolti, con storico completo | M6 |
 | 📊 | **Dashboard** — alveari attivi, ispezioni recenti, produzione della stagione, avvisi sugli alveari trascurati | M6 |
 | 📈 | **Stima della resa** — previsione con banda di incertezza, basata su quindici anni di rilevazioni USDA | M4 · M6 |
-| 🤖 | **Assistente conversazionale** — riassume le note di ispezione e risponde a domande, in locale con Ollama o via OpenRouter | M5 · M6 |
+| 🤖 | **Assistente AI** — riassume le note di un'ispezione in un riepilogo strutturato con suggerimenti, in locale con Ollama o via OpenRouter | M5 · M6 |
 | 📄 | **Report** — esportazione dei dati della stagione | M6 |
 | ⚙️ | **Impostazioni** — profilo, password, promemoria nella Home, consenso all'assistente esterno, cancellazione dell'account | M6 |
 | 🔍 | **Trasparenza** — una pagina che dichiara da dove vengono i dati, cosa il modello non può sapere, e come vengono trattati i dati personali | M6 · M7 |
@@ -134,8 +134,23 @@ Report (mensile, produzione, stato sanitario, da scaricare in CSV, Excel o PDF) 
 (profilo, password, cancellazione dell'account, promemoria, consenso all'assistente esterno,
 configurazione in sola lettura). L'aspetto è quello del mockup ad alta fedeltà, in tema chiaro e
 scuro (interruttore in Accedi e nelle Impostazioni). Le password si salvano solo come hash bcrypt. Senza
-database, o senza `.env`, l'app parte e lo dice in chiaro invece di rompersi. Con `docker compose up -d`
-parte anche l'interfaccia, nel contenitore.
+database, o senza `.env`, l'app parte e lo dice in chiaro invece di rompersi.
+
+### Tutto in Docker
+
+Senza Python sul computer basta Docker. Con il `.env` compilato:
+
+```bash
+docker compose up -d --build
+docker compose run --rm app python scripts/run_etl.py
+```
+
+Il primo comando costruisce l'immagine dell'app (`python:3.11-slim`, utente non root) e avvia
+MySQL e l'interfaccia; al primo avvio MySQL crea da solo schema, privilegi e dati dimostrativi
+(gli script di `sql/`). L'app aspetta che il database sia pronto ed è su
+<http://localhost:8501>. Il secondo comando carica il dataset USDA, che serve alla pagina
+Previsioni. `docker compose ps` mostra lo stato (`healthy` quando l'app risponde e raggiunge il
+database); `docker compose down` spegne tutto e conserva i dati, `down -v` cancella anche quelli.
 
 ### Il dataset
 
@@ -197,8 +212,9 @@ docker compose exec -T mysql sh -c \
   < sql/schema_02_previsioni_feature_json.sql
 ```
 
-e, per la tabella dei riepiloghi AI delle ispezioni (M5-T5), lo stesso comando con
-`sql/schema_03_riepiloghi_ispezione.sql`.
+e lo stesso comando, nell'ordine, con `sql/schema_03_riepiloghi_ispezione.sql` (riepiloghi AI,
+M5-T5), `sql/schema_04_report.sql` (archivio dei report, M6-T12), `sql/schema_05_preferenze.sql`
+(Impostazioni, M6-T13) e `sql/schema_06_sessioni.sql` («Ricordami»).
 
 Se manca una modifica, l'applicazione lo dice con un messaggio che rimanda a questo comando.
 
@@ -208,7 +224,7 @@ Se manca una modifica, l'applicazione lo dice con un messaggio che rimanda a que
 beewatch-ai/
 ├── app/           interfaccia Streamlit — nessuna logica applicativa
 ├── beewatch/      il pacchetto: configurazione, database, ML, AI
-├── data/          dataset locali (ignorata da git)
+├── data/          il dataset USDA (CC0); altri file locali sono ignorati da git
 ├── docs/          documentazione: markdown/, diagrams/, images/
 ├── models/        modelli addestrati (.joblib)
 ├── notebooks/     analisi esplorativa (M2) e confronto fra modelli (M4)
@@ -233,7 +249,14 @@ ruff check . --fix            # correzione automatica di ciò che è correggibil
 
 I test `integration` avviano da soli uno stack Docker temporaneo e lo smontano
 alla fine: il database di sviluppo non viene mai toccato. `pytest` senza
-opzioni li esegue tutti, quindi senza Docker va in errore.
+opzioni li esegue tutti, quindi senza Docker va in errore. Fra questi,
+`tests/test_e2e.py` percorre l'intero flusso su MySQL vero: ETL del CSV, addestramento del
+modello, previsione, riepilogo dell'assistente e report esportato in CSV, Excel e PDF.
+
+**Copertura:** 94% delle righe del pacchetto `beewatch/` con la sola suite rapida
+(`pytest -m "not integration" --cov=beewatch`, la misura della CI); i moduli `etl`, `ml` e `ai`
+sono fra l'88% (`etl.py`: le righe che scrivono su MySQL, coperte dai test `integration`) e il
+100%.
 
 Ogni pull request installa il progetto **su una macchina pulita** ed esegue lint
 e test rapidi: se il controllo `Lint e test` è rosso, il merge è bloccato. Un
@@ -263,10 +286,10 @@ milestone. L'indice è in [`docs/README.md`](docs/README.md).
 | **M1** | Fondamenta e setup | ✅ completata |
 | **M2** | Dati e database | ✅ completata |
 | **M3** | Accesso ai dati ed ETL | ✅ completata |
-| M4 | Machine Learning | ⬜ |
-| M5 | Componente AI generativa | ⬜ |
-| M6 | Interfaccia Streamlit | ⬜ |
-| M7 | Qualità, Docker, etica | ⬜ |
+| **M4** | Machine Learning | ✅ completata |
+| **M5** | Componente AI generativa | 🟡 manca la prova con OpenRouter (#26) |
+| **M6** | Interfaccia Streamlit | ✅ completata, poi rifatta sul mockup |
+| **M7** | Qualità, Docker, etica | 🟡 manca la prova di Docker su un'altra macchina (#42) |
 | M8 | Documentazione, demo e consegna | ⬜ |
 
 Il backlog completo — **55 task su 9 milestone**, ciascuna con la propria
