@@ -76,6 +76,15 @@ I codici sono gli stessi del backlog su GitHub e dei messaggi di commit.
 |---|---|
 | [M7 · Verifica](markdown/M7-qualita-etica/M7_verifica.md) | immagine e compose provati sull'app di oggi, test end-to-end, copertura, tempi delle pagine misurati, etica aggiornata, issue rinviate con il perché |
 
+### M8 · Documentazione e consegna
+
+| Documento | Cosa contiene |
+|---|---|
+| [README](../README.md) (M8-T1) | screenshot, avvio con e senza Docker, ogni variabile del `.env`, documentazione, stato |
+| [Architettura](architettura.md) (M8-T2) | componenti, flusso dal CSV alla previsione e dalle note al riepilogo, schema del database, Docker, otto scelte con le alternative scartate |
+| [Manuale utente](manuale_utente.md) (M8-T3) | come si usa ogni pagina, con le immagini e senza termini tecnici |
+| [`images/app/`](images/app/) | gli screenshot dell'applicazione, tema chiaro, 1440 × 900 |
+
 ### Documenti di riferimento
 
 Non appartengono a una singola task: crescono con il progetto.
