@@ -9,13 +9,14 @@ modello di regressione. Riassume le note di campo con un assistente
 conversazionale che può girare interamente sul tuo computer.
 
 [![CI](https://github.com/imadelmir/beewatch-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/imadelmir/beewatch-ai/actions/workflows/ci.yml)
+[![Copertura 94%](https://img.shields.io/badge/copertura-94%25-brightgreen.svg)](#sviluppo)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
 [![Code style: Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
+[Manuale utente](docs/manuale_utente.md) ·
+[Architettura](docs/architettura.md) ·
 [Documentazione](docs/README.md) ·
-[Schema del database](docs/markdown/M2-dati/M2-T4_schema.md) ·
-[I dati](docs/markdown/M2-dati/dati.md) ·
 [Backlog](../../issues)
 
 </div>
@@ -24,26 +25,26 @@ conversazionale che può girare interamente sul tuo computer.
 
 ## In breve
 
-> **Progetto in corso.** L'applicazione è completa: dati ed ETL, modello di previsione,
-> assistente AI e interfaccia Streamlit, anche tutta in Docker. Restano la documentazione
-> finale, le slide e la prova della demo (M8): la [tabella di marcia](#stato-e-roadmap) dice
-> a che punto è.
+> **L'applicazione è completa** e si avvia con un solo comando Docker: dati ed ETL, modello di
+> previsione, assistente AI, interfaccia Streamlit, documento etico. Resta la preparazione della
+> consegna (M8): la [tabella di marcia](#stato-e-roadmap) dice a che punto è.
 
 | | |
 |---|---|
 | **Problema** | Un apicoltore amatoriale annota apiari, ispezioni e raccolti su carta o su un foglio: i dati esistono, ma non dicono niente sulla resa attesa |
-| **Il mio ruolo** | Progetto personale: configurazione e segreti, logging, CI, schema del database ed ETL del dataset USDA, modello di regressione, assistente AI con Ollama/OpenRouter, interfaccia Streamlit, Docker |
-| **Risultato finora** | 6 milestone su 8 completate, 1866 test automatici (1705 rapidi + 161 con MySQL in Docker), copertura del 94%, CI verde |
+| **Autore** | Imad El Mir, progetto individuale: configurazione e segreti, logging, CI, schema del database ed ETL del dataset USDA, modello di regressione, assistente AI con Ollama/OpenRouter, interfaccia Streamlit, Docker |
+| **Risultato** | 8 pagine Streamlit, un modello che batte la baseline più forte, un assistente AI verificato su dieci note di prova; 1866 test automatici (1705 rapidi + 161 con MySQL in Docker), copertura del 94%, CI verde |
 | **Stack** | Python · MySQL · Docker · scikit-learn · Streamlit · pandas |
-| **Demo** | `streamlit run app/Home.py`, poi «Entra con l'utente dimostrativo». [Case study](https://portfolio-imad-el-mir.vercel.app/it/projects/beewatch-ai) |
-| **Avvio** | `pip install -e ".[dev]"` e Docker per MySQL — [istruzioni](#avvio-rapido) |
-| **Stato** | In corso, iniziato ad agosto 2026 — [roadmap](#stato-e-roadmap) · [backlog](../../issues) |
+| **Demo** | `docker compose up -d --build`, poi <http://localhost:8501> e «Entra con l'utente dimostrativo». [Case study](https://portfolio-imad-el-mir.vercel.app/it/projects/beewatch-ai) |
+| **Avvio** | solo Docker, oppure Python 3.11 con MySQL in Docker — [istruzioni](#avvio-rapido) |
+| **Stato** | applicazione completa; in preparazione la consegna — [roadmap](#stato-e-roadmap) · [backlog](../../issues) |
 
 ---
 
 ## Indice
 
 - [Cosa fa](#cosa-fa)
+- [Screenshot](#screenshot)
 - [Tecnologie](#tecnologie)
 - [Avvio rapido](#avvio-rapido)
 - [Struttura del progetto](#struttura-del-progetto)
@@ -57,16 +58,28 @@ conversazionale che può girare interamente sul tuo computer.
 
 | | Funzionalità | Consegnata in |
 |---|---|---|
-| 📋 | **Gestione dell'apiario** — apiari, alveari, ispezioni e raccolti, con storico completo | M6 |
+| 📋 | **Gestione dell'apiario** — apiari, alveari e ispezioni, con storico, ricerca, filtri ed esportazione; i raccolti registrati alimentano Dashboard e report | M6 |
 | 📊 | **Dashboard** — alveari attivi, ispezioni recenti, produzione della stagione, avvisi sugli alveari trascurati | M6 |
 | 📈 | **Stima della resa** — previsione con banda di incertezza, basata su quindici anni di rilevazioni USDA | M4 · M6 |
 | 🤖 | **Assistente AI** — riassume le note di un'ispezione in un riepilogo strutturato con suggerimenti, in locale con Ollama o via OpenRouter | M5 · M6 |
-| 📄 | **Report** — esportazione dei dati della stagione | M6 |
+| 📄 | **Report** — mensile, produzione e stato sanitario, salvati in un archivio e scaricabili in CSV, Excel o PDF | M6 |
 | ⚙️ | **Impostazioni** — profilo, password, promemoria nella Home, consenso all'assistente esterno, cancellazione dell'account | M6 |
 | 🔍 | **Trasparenza** — una pagina che dichiara da dove vengono i dati, cosa il modello non può sapere, e come vengono trattati i dati personali | M6 · M7 |
 
-> Le funzionalità sono elencate in ordine di priorità del backlog. Lo stato di
-> avanzamento è nella [roadmap](#stato-e-roadmap).
+Come si usa, pagina per pagina e senza termini tecnici: il [manuale utente](docs/manuale_utente.md).
+
+## Screenshot
+
+| | |
+|---|---|
+| ![Dashboard: alveari attivi, ispezioni recenti, produzione della stagione, stato generale, grafico per anno e stato degli alveari](docs/images/app/dashboard.png) | ![Alveari: tabella con stato, forza, scorte e ultima ispezione di ogni alveare](docs/images/app/alveari.png) |
+| **Dashboard** | **Alveari** |
+| ![Nuova ispezione: alveare, data, rischio rilevato, telaini, regina, sciamatura, peso e note](docs/images/app/nuova-ispezione.png) | ![Previsioni: avviso sui limiti, stima di 25 kg per colonia con banda da 18 a 32 kg e fattori usati dal modello](docs/images/app/previsioni.png) |
+| **Nuova ispezione** | **Previsioni** |
+| ![AI Assistant: riepilogo di un'ispezione con stato, confidenza, elementi rilevati, criticità, azioni e ciò che non si può dedurre](docs/images/app/assistente.png) | ![Trasparenza: sei card con cosa fa il sistema, dati trattati, AI generativa, limiti del modello, veterinario e regole](docs/images/app/trasparenza.png) |
+| **AI Assistant** | **Trasparenza** |
+
+Tema chiaro; c'è anche quello scuro, con l'interruttore in Accedi e nelle Impostazioni.
 
 ## Tecnologie
 
@@ -85,60 +98,24 @@ conversazionale che può girare interamente sul tuo computer.
 
 | | |
 |---|---|
-| **Python 3.11+** | [python.org](https://www.python.org/downloads/) |
-| **Docker Desktop** | MySQL gira in un contenitore: non serve installarlo |
-| **Ollama** *(facoltativo)* | solo per l'assistente in locale invece che via OpenRouter |
+| **Docker Desktop** | basta questo per l'opzione A; MySQL gira sempre in un contenitore |
+| **Python 3.11+** | solo per l'opzione B (sviluppo, test) — [python.org](https://www.python.org/downloads/) |
+| **Ollama** *(facoltativo)* | per l'assistente in locale: [ollama.com](https://ollama.com), poi `ollama pull llama3.1:8b` |
 
-### Installazione
+### 1. Scaricare e configurare
 
 ```bash
 git clone https://github.com/imadelmir/beewatch-ai.git
 cd beewatch-ai
 
-python -m venv .venv
-.venv\Scripts\activate          # Windows
-source .venv/bin/activate       # macOS e Linux
-
-pip install -e ".[dev]"
-```
-
-### Configurazione
-
-```bash
 copy .env.example .env          # Windows
 cp .env.example .env            # macOS e Linux
 ```
 
-Le variabili sono documentate una per una dentro `.env.example`. Le obbligatorie
-sono tre: `DB_NAME`, `DB_USER`, `DB_PASSWORD`.
+Apri `.env` e scegli **due password vere**, `DB_PASSWORD` e `DB_ROOT_PASSWORD`: il resto può
+restare com'è. Tutte le variabili sono spiegate in [Configurazione](#configurazione-env).
 
-L'applicazione **valida la configurazione all'avvio** e si ferma con un
-messaggio che elenca tutti i problemi insieme, invece di farteli scoprire uno
-alla volta.
-
-### L'interfaccia
-
-Con il database acceso (`docker compose up -d mysql`) e il file `.env` compilato, dalla **radice del
-progetto** (Streamlit legge da lì il tema di `.streamlit/config.toml`):
-
-```bash
-streamlit run app/Home.py
-```
-
-Si apre su <http://localhost:8501>, sulla pagina **Accedi**. Per provare subito c'è il bottone
-**Entra con l'utente dimostrativo** (o le sue credenziali del seed: `demo@beewatch.local`,
-password `beewatch-demo`); con **Registrati** si crea un account e si parte dai primi passi guidati.
-Dopo l'accesso si apre la Dashboard e il menu a sinistra ha le pagine: Alveari, Ispezioni,
-Previsioni (con il confronto previsto/reale e l'affidabilità del modello), AI Assistant, Trasparenza,
-Report (mensile, produzione, stato sanitario, da scaricare in CSV, Excel o PDF) e Impostazioni
-(profilo, password, cancellazione dell'account, promemoria, consenso all'assistente esterno,
-configurazione in sola lettura). L'aspetto è quello del mockup ad alta fedeltà, in tema chiaro e
-scuro (interruttore in Accedi e nelle Impostazioni). Le password si salvano solo come hash bcrypt. Senza
-database, o senza `.env`, l'app parte e lo dice in chiaro invece di rompersi.
-
-### Tutto in Docker
-
-Senza Python sul computer basta Docker. Con il `.env` compilato:
+### 2a. Opzione A — tutto in Docker (consigliata)
 
 ```bash
 docker compose up -d --build
@@ -152,24 +129,63 @@ MySQL e l'interfaccia; al primo avvio MySQL crea da solo schema, privilegi e dat
 Previsioni. `docker compose ps` mostra lo stato (`healthy` quando l'app risponde e raggiunge il
 database); `docker compose down` spegne tutto e conserva i dati, `down -v` cancella anche quelli.
 
+Con l'assistente in locale e l'app nel contenitore, in `.env` metti
+`OLLAMA_BASE_URL=http://host.docker.internal:11434`: dentro il contenitore `localhost` è il
+contenitore stesso.
+
+### 2b. Opzione B — Python sul computer, MySQL in Docker
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate          # Windows
+source .venv/bin/activate       # macOS e Linux
+pip install -e ".[dev]"
+
+docker compose up -d mysql      # solo il database
+python scripts/run_etl.py       # carica il dataset USDA
+streamlit run app/Home.py       # dalla radice del progetto
+```
+
+`streamlit run` va lanciato **dalla radice del progetto**: Streamlit legge da lì il tema di
+`.streamlit/config.toml`.
+
+### 3. Entrare
+
+Si apre su <http://localhost:8501>, sulla pagina **Accedi**. Per provare subito c'è il bottone
+**Entra con l'utente dimostrativo** (o le sue credenziali del seed: `demo@beewatch.local`,
+password `beewatch-demo`; in un'installazione vera vanno cambiate). Con **Registrati** si crea un
+account e si parte dai primi passi guidati. Le password si salvano solo come hash bcrypt. Senza
+database, o senza `.env`, l'app parte e lo dice in chiaro invece di rompersi. Cosa fare in ogni
+pagina: il [manuale utente](docs/manuale_utente.md).
+
+### Configurazione (`.env`)
+
+L'applicazione **valida la configurazione all'avvio** e, se qualcosa non va, elenca tutti i
+problemi insieme invece di farteli scoprire uno alla volta. Ogni variabile è spiegata anche dentro
+`.env.example`.
+
+| Variabile | Obbligatoria | Cosa fa |
+|---|---|---|
+| `DB_NAME`, `DB_USER`, `DB_PASSWORD` | sì | database e utente dell'applicazione; MySQL li crea al primo avvio. L'utente può solo leggere e scrivere i dati |
+| `DB_ROOT_PASSWORD` | sì, per Docker | la password di root, usata **solo** dal contenitore di MySQL: l'app non la riceve |
+| `DB_HOST`, `DB_PORT` | no (`localhost`, `3306`) | dove trovare MySQL per chi sta fuori da Docker (opzione B); l'app nel contenitore usa sempre `mysql:3306` |
+| `LLM_PROVIDER` | no (`ollama`) | `ollama` in locale (le note non escono dal computer) oppure `openrouter` nel cloud |
+| `LLM_MODEL` | no (`llama3.1:8b`) | il modello di linguaggio; con OpenRouter, il suo nome su OpenRouter |
+| `LLM_API_KEY` | solo con OpenRouter | la chiave del servizio; con Ollama resta vuota |
+| `LLM_TIMEOUT` | no (`60`) | secondi di attesa massima per una risposta (5–600) |
+| `OLLAMA_BASE_URL` | no | dove risponde Ollama; dal contenitore `http://host.docker.internal:11434` |
+| `MODEL_PATH` | no | il file del modello di previsione (`models/produzione_v1.joblib`) |
+| `LOG_LEVEL` | no (`INFO`) | quanto scrivere nel log `logs/beewatch.log` |
+
 ### Il dataset
 
 Il dataset USDA è **già nel repository**, in `data/honeyproduction.csv`: la
 licenza (CC0, pubblico dominio) lo permette. Provenienza, versione e checksum
 sono in [`data/README.md`](data/README.md).
 
-Per caricarlo nel database (si può rilanciare: non duplica nulla):
-
-```bash
-docker compose up -d mysql
-python scripts/run_etl.py
-```
-
-Oppure, senza Python sul computer, dentro il contenitore dell'app:
-
-```bash
-docker compose run --rm app python scripts/run_etl.py
-```
+Si carica nel database con `python scripts/run_etl.py`, oppure dentro il contenitore con
+`docker compose run --rm app python scripts/run_etl.py` (passo 2a o 2b). Si può rilanciare: non
+duplica nulla, e scrive un report in `reports/`.
 
 Come è fatto, cosa dice e cosa non può dire: [`docs/markdown/M2-dati/dati.md`](docs/markdown/M2-dati/dati.md).
 
@@ -274,10 +290,15 @@ milestone. L'indice è in [`docs/README.md`](docs/README.md).
 
 | Documento | Perché leggerlo |
 |---|---|
+| [Manuale utente](docs/manuale_utente.md) | come si usa l'applicazione, pagina per pagina, con le immagini |
+| [Architettura](docs/architettura.md) | componenti, flusso dei dati dal CSV alla previsione, schema del database, le scelte e le alternative scartate |
 | [I dati](docs/markdown/M2-dati/dati.md) | da dove vengono, cosa dicono, cosa **non** possono dire |
-| [Schema del database](docs/markdown/M2-dati/M2-T4_schema.md) | quattordici tabelle, con le undici query che le giustificano |
+| [Model card](docs/model_card.md) | il modello di previsione: validazione, baseline, risultati, incertezza, limiti |
+| [Prompt engineering](docs/prompt_engineering.md) | le tre tecniche, le regole, le prove da `v1` a `v2` |
+| [Documento etico](docs/etica.md) | bias, privacy e GDPR, trasparenza, EU AI Act, limiti e usi impropri |
+| [Schema del database](docs/markdown/M2-dati/M2-T4_schema.md) | le prime quattordici tabelle, con le undici query che le giustificano |
 | [Specifica dell'interfaccia](docs/markdown/M6-interfaccia/ui_spec.md) | palette, layout, comportamento di ogni schermata |
-| [Diagrammi](docs/diagrams/) | sorgenti versionati, non solo immagini |
+| [Verifica di M7](docs/markdown/M7-qualita-etica/M7_verifica.md) | Docker, test end-to-end, copertura, tempi delle pagine misurati |
 
 ## Stato e roadmap
 
@@ -290,7 +311,7 @@ milestone. L'indice è in [`docs/README.md`](docs/README.md).
 | **M5** | Componente AI generativa | 🟡 manca la prova con OpenRouter (#26) |
 | **M6** | Interfaccia Streamlit | ✅ completata, poi rifatta sul mockup |
 | **M7** | Qualità, Docker, etica | 🟡 manca la prova di Docker su un'altra macchina (#42) |
-| M8 | Documentazione, demo e consegna | ⬜ |
+| **M8** | Documentazione, demo e consegna | 🟡 README, architettura e manuale fatti; restano slide nel repository, prova della demo e verifica finale |
 
 Il backlog completo — **55 task su 9 milestone**, ciascuna con la propria
 Definition of Done — è nelle [issue](../../issues) e nella board *Projects*.
@@ -315,4 +336,4 @@ dati è in [`docs/markdown/M2-dati/dati.md`](docs/markdown/M2-dati/dati.md).
 
 ## Licenza
 
-[MIT](LICENSE) — Imad El Mir , progetto finale ITS.
+[MIT](LICENSE) — Imad El Mir, progetto finale ITS, unità formativa «Strumenti AI e Machine Learning – Python».
