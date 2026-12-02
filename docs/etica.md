@@ -66,13 +66,28 @@ GDPR, il regolamento europeo sulla protezione dei dati. Art. 5: si raccolgono so
 - *Note a un servizio esterno:* solo con `LLM_PROVIDER=openrouter`. La pagina Assistente lo dice
   prima di generare e lo ripete sotto il riepilogo; la pagina Trasparenza lo dice in base alla
   configurazione (`ConfigLLM.in_locale`).
+- *Interruttore per l'assistente esterno (M6-T13):* in Impostazioni → AI e Modelli ogni utente può
+  spegnere l'invio delle note a un servizio esterno (`preferenze_utente.assistente_esterno`). Da
+  spento il servizio rifiuta la richiesta prima di chiamare il modello
+  (`Servizi.genera_riepilogo_ispezione`): nessuna nota esce. È acceso in partenza, perché il
+  provider esterno lo sceglie chi installa l'applicazione nel `.env` e la pagina Assistente avvisa
+  prima di ogni invio; resta una scelta da rivedere (vedi i limiti).
+- *Accesso ricordato (blocco 1 del mockup):* il cookie `bw_sessione` contiene solo un token
+  casuale; nel database c'è la sua impronta SHA-256 (tabella `sessioni`), non il token. Senza
+  «Ricordami» il cookie sparisce chiudendo il browser e la sessione scade dopo un giorno; con la
+  spunta dura 30 giorni. «Esci» la chiude, cambiare la password le chiude tutte. È un cookie
+  tecnico, `SameSite=Strict`, dello stesso sito: nessun cookie di terzi o di profilazione.
+- *Report salvati (M6-T12):* l'archivio (tabella `report`) contiene una copia dei numeri del
+  momento in cui il report è stato generato; ogni report si può cancellare dalla pagina Report.
 - *Art. 5 (minimizzazione):* si chiedono solo i dati che servono alle funzioni; le coordinate sono
   facoltative.
 - *Art. 6 (base giuridica):* i dati li inserisce l'utente per usare l'applicazione (esecuzione del
   servizio che ha chiesto).
 - *Art. 17 (cancellazione):* tutte le tabelle personali dipendono da `utenti` con `ON DELETE
   CASCADE`; `UtentiRepository.elimina` (query Q11) cancella un utente e con lui tutto il resto,
-  riepiloghi compresi (`tests/test_riepiloghi_repository.py`).
+  riepiloghi compresi (`tests/test_riepiloghi_repository.py`), report, preferenze e sessioni. Lo fa
+  l'utente stesso da Impostazioni → Profilo → «Cancella l'account», con la password e una conferma
+  (`Servizi.elimina_account`).
 
 ---
 
@@ -121,3 +136,13 @@ BeeWatch AI non è uno strumento diagnostico. Non sostituisce un veterinario né
 **Nel progetto.** La frase sul veterinario è in cima alla pagina Trasparenza, nel banner della
 pagina Assistente e nel README; l'assistente stesso, per malattie o parassiti, suggerisce il servizio
 veterinario dell'ASL o un tecnico (prompt `v2`, M5-T4).
+
+**Limiti noti del progetto, dichiarati.**
+
+- L'interruttore dell'assistente esterno parte acceso (vedi Privacy): con un provider esterno nel
+  `.env`, il primo riepilogo invia le note dopo l'avviso della pagina, senza una scelta esplicita
+  fatta prima. Farlo partire spento sarebbe più prudente.
+- L'utente dimostrativo del seed (`demo@beewatch.local`) ha una password scritta nel repository: va
+  bene per la demo, ma in un'installazione vera va disattivato o la password va cambiata (M8-T7).
+- I riepiloghi dell'assistente sono stati provati su dieci note scritte da noi (prompt `v2`, 8–9 su
+  10 con `llama3.1:8b`), non su note di apicoltori veri.

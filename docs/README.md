@@ -70,6 +70,12 @@ I codici sono gli stessi del backlog su GitHub e dei messaggi di commit.
 | [Specifica dell'interfaccia](markdown/M6-interfaccia/ui_spec.md) | palette, layout, componenti, comportamento delle schermate |
 | [M6-T1 · Scheletro dell'app](markdown/M6-interfaccia/M6-T1_scheletro_app.md) | `Home.py`, `avvio.py`, sei pagine nel menu, tema, cache con TTL, stato della sessione, modello caricato una volta sola |
 
+### M7 · Qualità, Docker, etica
+
+| Documento | Cosa contiene |
+|---|---|
+| [M7 · Verifica](markdown/M7-qualita-etica/M7_verifica.md) | immagine e compose provati sull'app di oggi, test end-to-end, copertura, tempi delle pagine misurati, etica aggiornata, issue rinviate con il perché |
+
 ### Documenti di riferimento
 
 Non appartengono a una singola task: crescono con il progetto.
