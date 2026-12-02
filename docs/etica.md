@@ -69,9 +69,10 @@ GDPR, il regolamento europeo sulla protezione dei dati. Art. 5: si raccolgono so
 - *Interruttore per l'assistente esterno (M6-T13):* in Impostazioni → AI e Modelli ogni utente può
   spegnere l'invio delle note a un servizio esterno (`preferenze_utente.assistente_esterno`). Da
   spento il servizio rifiuta la richiesta prima di chiamare il modello
-  (`Servizi.genera_riepilogo_ispezione`): nessuna nota esce. È acceso in partenza, perché il
-  provider esterno lo sceglie chi installa l'applicazione nel `.env` e la pagina Assistente avvisa
-  prima di ogni invio; resta una scelta da rivedere (vedi i limiti).
+  (`Servizi.genera_riepilogo_ispezione`): nessuna nota esce. **Parte spento**: finché l'utente
+  non lo accende (nei primi passi dopo la registrazione o in Impostazioni), con un provider
+  esterno le note non escono dal PC. È la scelta più prudente per l'art. 5: le note possono
+  contenere dati che l'utente non pensava di inviare.
 - *Accesso ricordato (blocco 1 del mockup):* il cookie `bw_sessione` contiene solo un token
   casuale; nel database c'è la sua impronta SHA-256 (tabella `sessioni`), non il token. Senza
   «Ricordami» il cookie sparisce chiudendo il browser e la sessione scade dopo un giorno; con la
@@ -139,9 +140,6 @@ veterinario dell'ASL o un tecnico (prompt `v2`, M5-T4).
 
 **Limiti noti del progetto, dichiarati.**
 
-- L'interruttore dell'assistente esterno parte acceso (vedi Privacy): con un provider esterno nel
-  `.env`, il primo riepilogo invia le note dopo l'avviso della pagina, senza una scelta esplicita
-  fatta prima. Farlo partire spento sarebbe più prudente.
 - L'utente dimostrativo del seed (`demo@beewatch.local`) ha una password scritta nel repository: va
   bene per la demo, ma in un'installazione vera va disattivato o la password va cambiata (M8-T7).
 - I riepiloghi dell'assistente sono stati provati su dieci note scritte da noi (prompt `v2`, 8–9 su

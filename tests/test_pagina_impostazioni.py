@@ -156,7 +156,7 @@ def test_le_notifiche_si_salvano(ambiente):
 
     assert valori(at.success) == ["Notifiche salvate."]
     assert ambiente.preferenze.righe[1] == {
-        "giorni_promemoria": 14, "avvisi_rischio": False, "assistente_esterno": True,
+        "giorni_promemoria": 14, "avvisi_rischio": False, "assistente_esterno": False,
     }  # fmt: skip
     assert at.slider(key="notifiche_giorni").value == 14
     assert "Ispezioni a rischio (60 giorni)" not in [m.label for m in at.metric]
@@ -164,12 +164,13 @@ def test_le_notifiche_si_salvano(ambiente):
 
 def test_il_consenso_allassistente_esterno_si_salva(ambiente):
     at = apri()
-    at.toggle(key="ai_esterno").set_value(False)
+    assert at.toggle(key="ai_esterno").value is False  # parte spento
+    at.toggle(key="ai_esterno").set_value(True)
 
     at = at.button(key="ai_invia").click().run()
 
     assert valori(at.success) == ["Preferenze dell'assistente salvate."]
-    assert ambiente.preferenze.righe[1]["assistente_esterno"] is False
+    assert ambiente.preferenze.righe[1]["assistente_esterno"] is True
     assert any("Ora l'assistente è locale" in c for c in valori(at.caption))
 
 
@@ -224,12 +225,13 @@ def test_senza_consenso_lassistente_esterno_non_propone_il_bottone(app_pronta, m
     at = apri(APP / "pages" / "4_Assistente_AI.py")
 
     assert not at.exception
-    assert any("hai scelto di non inviare" in w for w in valori(at.warning))
+    assert any("invio delle note fuori dal PC è spento" in w for w in valori(at.warning))
     assert not [b for b in at.main.button if b.key == "genera_riepilogo"]
 
 
 def test_con_consenso_lassistente_esterno_resta_disponibile(app_pronta, monkeypatch):
-    prepara(app_pronta, monkeypatch, llm_in_locale=False)
+    ambiente = prepara(app_pronta, monkeypatch, llm_in_locale=False)
+    ambiente.preferenze.salva(1, 30, True, True)
 
     at = apri(APP / "pages" / "4_Assistente_AI.py")
 

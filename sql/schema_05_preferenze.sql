@@ -10,6 +10,9 @@
 -- - `avvisi_rischio`: se la Home elenca le ispezioni recenti con rischio medio o alto;
 -- - `assistente_esterno`: se le note delle ispezioni possono andare a un modello di linguaggio
 --   esterno (OpenRouter). Con FALSE il servizio rifiuta di inviarle, qualunque cosa dica `.env`.
+--   Parte FALSE: le note escono dal PC solo se l'utente lo sceglie (dal 2026-12-02; prima era
+--   TRUE, ma il valore che conta e' quello di `Servizi.Preferenze`, perche' il repository scrive
+--   sempre tutte le colonne: un volume creato prima non va aggiornato).
 --
 -- Un utente senza riga ha i valori predefiniti: la riga nasce al primo salvataggio. Cancellando
 -- l'utente sparisce anche la sua riga (GDPR art. 17).
@@ -35,7 +38,7 @@ CREATE TABLE IF NOT EXISTS preferenze_utente (
     utente_id           INT UNSIGNED     NOT NULL,
     giorni_promemoria   TINYINT UNSIGNED NOT NULL DEFAULT 30,
     avvisi_rischio      BOOLEAN          NOT NULL DEFAULT TRUE,
-    assistente_esterno  BOOLEAN          NOT NULL DEFAULT TRUE
+    assistente_esterno  BOOLEAN          NOT NULL DEFAULT FALSE
                                          COMMENT 'FALSE: le note non vanno mai a un servizio esterno',
     aggiornato_il       DATETIME         NOT NULL DEFAULT CURRENT_TIMESTAMP
                                          ON UPDATE CURRENT_TIMESTAMP,

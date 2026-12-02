@@ -70,9 +70,16 @@ quello che ha scritto. Ogni passo usa l'uscita del precedente: nessuna scorciato
 
 Aggiunto il 2026-12-02, per le funzioni arrivate dopo la prima stesura: l'interruttore
 dell'assistente esterno, il cookie di «Ricordami» (solo l'impronta del token nel database), i
-report salvati, la cancellazione dell'account fatta dall'utente, e tre limiti dichiarati
-(l'interruttore parte acceso, la password dell'utente dimostrativo, le prove del prompt fatte su
-note scritte da noi).
+report salvati, la cancellazione dell'account fatta dall'utente, e due limiti dichiarati (la
+password dell'utente dimostrativo, le prove del prompt fatte su note scritte da noi).
+
+**Dopo la verifica (PR successiva, stesso giorno): l'interruttore parte spento.** Era acceso in
+partenza: con un provider esterno nel `.env`, il primo riepilogo inviava le note dopo il solo
+avviso della pagina. Ora `Preferenze.assistente_esterno` vale `False` finché l'utente non lo
+accende (primi passi o Impostazioni), e lo schema ha `DEFAULT FALSE`. Un volume creato prima non
+va aggiornato: il repository scrive sempre tutte le colonne, quindi conta il valore del codice.
+Prove: `test_senza_una_scelta_salvata_le_note_non_vanno_a_un_assistente_esterno` e i test della
+pagina Impostazioni.
 
 ## T5 · Tempi e bug (#45)
 

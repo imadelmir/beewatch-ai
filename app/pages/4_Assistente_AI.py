@@ -236,8 +236,8 @@ with colonna_chat, st.container(key="bw_card_chat"):
         vietato_esterno = True
     if vietato_esterno:
         st.warning(
-            "L'assistente configurato è esterno, e in **Impostazioni** hai scelto di non inviare "
-            "le note fuori dal PC: il riepilogo non si genera.",
+            "L'assistente configurato è esterno e l'invio delle note fuori dal PC è spento: "
+            "il riepilogo non si genera. Si accende in **Impostazioni → AI e Modelli**.",
             icon="🔒",
         )
     elif st.button(

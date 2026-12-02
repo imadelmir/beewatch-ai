@@ -135,8 +135,8 @@ def test_senza_preferenze_salvate_valgono_i_predefiniti():
     s, _, _ = servizi()
 
     assert s.preferenze(1) == Preferenze(
-        giorni_promemoria=30, avvisi_rischio=True, assistente_esterno=True
-    )
+        giorni_promemoria=30, avvisi_rischio=True, assistente_esterno=False
+    )  # l'invio delle note fuori dal PC parte spento: lo accende solo l'utente
 
 
 def test_le_preferenze_si_salvano_e_si_rileggono():
@@ -197,11 +197,20 @@ def test_senza_consenso_le_note_non_vanno_a_un_assistente_esterno():
     s, _, _ = servizi(crea_llm=lambda: llm, llm_in_locale=False)
     s.salva_preferenze(1, giorni_promemoria=30, avvisi_rischio=True, assistente_esterno=False)
 
-    with pytest.raises(ValidationError, match="nessuna nota è stata inviata") as errore:
+    with pytest.raises(ValidationError, match="Nessuna nota è stata inviata") as errore:
         s.genera_riepilogo_ispezione(1, 102)
 
     assert errore.value.campo == "assistente_esterno"
     assert llm.chiamate == []  # il modello non è stato nemmeno chiamato
+
+
+def test_senza_una_scelta_salvata_le_note_non_vanno_a_un_assistente_esterno():
+    llm = LLMFinto([RISPOSTA])
+    s, _, _ = servizi(crea_llm=lambda: llm, llm_in_locale=False)  # nessuna riga di preferenze
+
+    with pytest.raises(ValidationError, match="si accende in Impostazioni"):
+        s.genera_riepilogo_ispezione(1, 102)
+    assert llm.chiamate == []  # parte spento: serve una scelta esplicita dell'utente
 
 
 def test_con_un_assistente_locale_il_consenso_non_serve():
