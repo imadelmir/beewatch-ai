@@ -83,6 +83,7 @@ I codici sono gli stessi del backlog su GitHub e dei messaggi di commit.
 | [README](../README.md) (M8-T1) | screenshot, avvio con e senza Docker, ogni variabile del `.env`, documentazione, stato |
 | [Architettura](architettura.md) (M8-T2) | componenti, flusso dal CSV alla previsione e dalle note al riepilogo, schema del database, Docker, otto scelte con le alternative scartate |
 | [Manuale utente](manuale_utente.md) (M8-T3) | come si usa ogni pagina, con le immagini e senza termini tecnici |
+| [Slide](slide.pdf) (M8-T4) | le 13 slide della presentazione: problema, architettura, dati, modello, componente AI, etica |
 | [`images/app/`](images/app/) | gli screenshot dell'applicazione, tema chiaro, 1440 × 900 |
 
 ### Documenti di riferimento
