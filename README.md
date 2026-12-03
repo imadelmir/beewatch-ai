@@ -16,6 +16,7 @@ conversazionale che può girare interamente sul tuo computer.
 
 [Manuale utente](docs/manuale_utente.md) ·
 [Architettura](docs/architettura.md) ·
+[Slide](docs/slide.pdf) ·
 [Documentazione](docs/README.md) ·
 [Backlog](../../issues)
 
@@ -311,7 +312,7 @@ milestone. L'indice è in [`docs/README.md`](docs/README.md).
 | **M5** | Componente AI generativa | 🟡 manca la prova con OpenRouter (#26) |
 | **M6** | Interfaccia Streamlit | ✅ completata, poi rifatta sul mockup |
 | **M7** | Qualità, Docker, etica | 🟡 manca la prova di Docker su un'altra macchina (#42) |
-| **M8** | Documentazione, demo e consegna | 🟡 README, architettura e manuale fatti; restano slide nel repository, prova della demo e verifica finale |
+| **M8** | Documentazione, demo e consegna | 🟡 README, architettura e manuale fatti; [slide](docs/slide.pdf) nel repository; restano la prova della demo e la verifica finale |
 
 Il backlog completo — **55 task su 9 milestone**, ciascuna con la propria
 Definition of Done — è nelle [issue](../../issues) e nella board *Projects*.
