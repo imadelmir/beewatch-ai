@@ -4,8 +4,10 @@ from __future__ import annotations
 
 from datetime import date
 
-from app_finta import APP, esegui, installa, servizi_finti, valori
+from app_finta import APP, AlveariConUnaIspezione, esegui, installa, servizi_finti, valori
 from streamlit.testing.v1 import AppTest
+
+from beewatch.models import Alveare, StatoAlveare
 
 
 def script(corpo) -> AppTest:
@@ -136,6 +138,20 @@ def test_lo_stato_generale_segue_gli_alveari(app_pronta, monkeypatch):
 
     stato = next(m for m in at.metric if m.label == "Stato generale")
     assert stato.value == "Attenzione"  # nei dati finti ci sono alveari da controllare
+
+
+def test_lo_stato_generale_non_somma_due_volte_lo_stesso_alveare(app_pronta, monkeypatch):
+    class UnoDebole(AlveariConUnaIspezione):
+        def trova_alveari_attivi(self, utente_id):
+            return [Alveare(apiario_id=10, codice="A3", stato=StatoAlveare.DEBOLE, id=3)]
+
+    installa(app_pronta, monkeypatch, servizi_finti(alveari=UnoDebole()))
+
+    at = esegui(APP / "schermate" / "home.py")
+
+    stato = next(m for m in at.metric if m.label == "Stato generale")
+    # A3 è debole ed è anche fra i due da rivedere: due conteggi, mai «3 alveari».
+    assert stato.delta == "1 in attenzione · 2 da rivedere"
 
 
 def test_nuova_ispezione_porta_alla_pagina_ispezioni(app_pronta, monkeypatch):

@@ -141,7 +141,7 @@ def test_prevedere_dai_dati_mostra_stima_banda_modello_e_la_salva(ambiente):
     stima = next(m for m in at.metric if m.label == "Resa per colonia stimata")
     assert stima.value == "52 kg"  # la media dei tre anni prima, mai un numero senza banda
     didascalie = valori(at.caption)
-    assert "Banda di incertezza: da 49 a 56 kg (intervallo al 80%)." in didascalie
+    assert "Banda di incertezza: da 49 a 56 kg (livello dell'intervallo: 80%)." in didascalie
     assert any("Stimata dal modello **v-finto**" in c for c in didascalie)
     assert any("prova a ritroso" in c for c in didascalie)  # il 2012 è già nei dati
     assert at.get("plotly_chart")  # la barra orizzontale con la banda d'errore
