@@ -796,7 +796,7 @@ def stima_con_incertezza(
     """
     controlla_banda(valore, minimo, massimo)
     banda = f"da {formatta_numero(minimo)} a {formatta_numero(massimo)} {unita}"
-    quota = f" (intervallo al {round(livello * 100)}%)" if livello is not None else ""
+    quota = f" (livello dell'intervallo: {round(livello * 100)}%)" if livello is not None else ""
     if valore is None:
         mostrato, aiuto = banda, "Il valore centrale non si mostra: la banda è troppo larga."
     else:

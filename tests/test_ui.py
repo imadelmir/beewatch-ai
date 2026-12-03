@@ -619,7 +619,7 @@ def test_stima_con_incertezza_mostra_valore_banda_grafico_e_avvertenza(app_pront
     [stima] = at.metric
     assert (stima.label, stima.value) == ("Produzione stimata", "31 kg")
     didascalie = valori(at.caption)
-    assert didascalie[0] == "Banda di incertezza: da 22 a 41 kg (intervallo al 80%)."
+    assert didascalie[0] == "Banda di incertezza: da 22 a 41 kg (livello dell'intervallo: 80%)."
     assert didascalie[-1].startswith("È una stima statistica")
     assert len(at.get("plotly_chart")) == 1
 

@@ -100,10 +100,13 @@ critici = sum(a.stato == StatoAlveare.MORTO for a in alveari)
 if not quadro.alveari_attivi:
     stato_generale, nota_stato = "—", "Nessun alveare attivo"
 elif critici:
-    stato_generale, nota_stato = "Critico", f"{critici} alveari persi"
+    stato_generale = "Critico"
+    nota_stato = "1 alveare perso" if critici == 1 else f"{critici} alveari persi"
 elif in_attenzione or quadro.alveari_da_controllare:
     stato_generale = "Attenzione"
-    nota_stato = f"{in_attenzione + quadro.alveari_da_controllare} alveari da seguire"
+    # Due conteggi separati, mai sommati: spesso lo stesso alveare è in entrambi gli elenchi.
+    motivi = ((in_attenzione, "in attenzione"), (quadro.alveari_da_controllare, "da rivedere"))
+    nota_stato = " · ".join(f"{quanti} {perche}" for quanti, perche in motivi if quanti)
 else:
     stato_generale, nota_stato = "Buono", "Tutti gli alveari in salute"
 
